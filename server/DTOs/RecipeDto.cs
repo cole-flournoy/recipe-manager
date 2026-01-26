@@ -9,7 +9,8 @@ public record RecipeDto(
     int PrepTimeMinutes,
     int CookTimeMinutes,
     int Servings,
-    int TotalTimeMinutes
+    int TotalTimeMinutes,
+    List<RecipeUsageDto> Usages
 );
 
 public record CreateRecipeDto(

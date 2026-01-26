@@ -7,6 +7,7 @@ public class Recipe
     public string? Description { get; set; }
     public List<RecipeIngredient> RecipeIngredients { get; set; } = new();
     public List<string> Instructions { get; set; } = new();
+    public List<RecipeUsage> Usages { get; set; } = new();
     public int PrepTimeMinutes { get; set; }
     public int CookTimeMinutes { get; set; }
     public int Servings { get; set; }

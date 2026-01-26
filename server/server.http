@@ -270,3 +270,71 @@ Content-Type: application/json
 DELETE {{server_HostAddress}}/api/recipes/1
 
 ###
+
+# ==================== RECIPE USAGES API ====================
+
+# Get All Usages for a Recipe
+GET {{server_HostAddress}}/api/recipes/1/usages
+Accept: application/json
+
+###
+
+# Get Specific Usage
+GET {{server_HostAddress}}/api/recipes/1/usages/1
+Accept: application/json
+
+###
+
+# Log Recipe Usage (with current timestamp)
+POST {{server_HostAddress}}/api/recipes/1/usages
+Content-Type: application/json
+
+{
+  "recipeId": 1,
+  "usedAt": null,
+  "notes": "Made for dinner party - was a hit!"
+}
+
+###
+
+# Log Recipe Usage (with specific date)
+POST {{server_HostAddress}}/api/recipes/1/usages
+Content-Type: application/json
+
+{
+  "recipeId": 1,
+  "usedAt": "2026-01-20T18:30:00Z",
+  "notes": "Doubled the recipe for a larger crowd"
+}
+
+###
+
+# Log Recipe Usage (no notes)
+POST {{server_HostAddress}}/api/recipes/2/usages
+Content-Type: application/json
+
+{
+  "recipeId": 2,
+  "usedAt": null,
+  "notes": null
+}
+
+###
+
+# Update Usage Notes
+PUT {{server_HostAddress}}/api/recipes/1/usages/1
+Content-Type: application/json
+
+{
+  "notes": "Updated: Everyone loved it! Making again next week"
+}
+
+###
+
+# Delete Usage
+DELETE {{server_HostAddress}}/api/recipes/1/usages/1
+
+###
+DELETE {{server_HostAddress}}/api/recipes/1
+
+###

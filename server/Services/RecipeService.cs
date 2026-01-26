@@ -8,23 +8,37 @@ public class RecipeService : IRecipeService
 {
     private readonly IRecipeRepository _repository;
     private readonly IIngredientService _ingredientService;
+    private readonly IRecipeUsageService _usageService;
 
-    public RecipeService(IRecipeRepository repository, IIngredientService ingredientService)
+    public RecipeService(IRecipeRepository repository, IIngredientService ingredientService, IRecipeUsageService usageService)
     {
         _repository = repository;
         _ingredientService = ingredientService;
+        _usageService = usageService;
     }
 
     public async Task<IEnumerable<RecipeDto>> GetAllRecipesAsync()
     {
         var recipes = await _repository.GetAllAsync();
-        return recipes.Select(MapToDto);
+        var recipeDtos = new List<RecipeDto>();
+        
+        foreach (var recipe in recipes)
+        {
+            var usages = await _usageService.GetUsagesByRecipeIdAsync(recipe.Id);
+            recipeDtos.Add(MapToDto(recipe, usages));
+        }
+        
+        return recipeDtos;
     }
 
     public async Task<RecipeDto?> GetRecipeByIdAsync(int id)
     {
         var recipe = await _repository.GetByIdAsync(id);
-        return recipe != null ? MapToDto(recipe) : null;
+        if (recipe == null)
+            return null;
+        
+        var usages = await _usageService.GetUsagesByRecipeIdAsync(id);
+        return MapToDto(recipe, usages);
     }
 
     public async Task<RecipeDto> CreateRecipeAsync(CreateRecipeDto createDto)
@@ -62,7 +76,7 @@ public class RecipeService : IRecipeService
         };
 
         var createdRecipe = await _repository.CreateAsync(recipe);
-        return MapToDto(createdRecipe);
+        return MapToDto(createdRecipe, new List<RecipeUsageDto>());
     }
 
     public async Task<RecipeDto?> UpdateRecipeAsync(int id, UpdateRecipeDto updateDto)
@@ -128,7 +142,11 @@ public class RecipeService : IRecipeService
         };
 
         var updatedRecipe = await _repository.UpdateAsync(id, recipe);
-        return updatedRecipe != null ? MapToDto(updatedRecipe) : null;
+        if (updatedRecipe == null)
+            return null;
+        
+        var usages = await _usageService.GetUsagesByRecipeIdAsync(id);
+        return MapToDto(updatedRecipe, usages);
     }
 
     public async Task<bool> DeleteRecipeAsync(int id)
@@ -136,7 +154,7 @@ public class RecipeService : IRecipeService
         return await _repository.DeleteAsync(id);
     }
 
-    private static RecipeDto MapToDto(Recipe recipe)
+    private static RecipeDto MapToDto(Recipe recipe, IEnumerable<RecipeUsageDto> usages)
     {
         return new RecipeDto(
             recipe.Id,
@@ -153,7 +171,8 @@ public class RecipeService : IRecipeService
             recipe.PrepTimeMinutes,
             recipe.CookTimeMinutes,
             recipe.Servings,
-            recipe.PrepTimeMinutes + recipe.CookTimeMinutes
+            recipe.PrepTimeMinutes + recipe.CookTimeMinutes,
+            usages.ToList()
         );
     }
 }

@@ -14,6 +14,8 @@ builder.Services.AddScoped<IRecipeRepository, RecipeRepository>();
 builder.Services.AddScoped<IRecipeService, RecipeService>();
 builder.Services.AddScoped<IIngredientRepository, IngredientRepository>();
 builder.Services.AddScoped<IIngredientService, IngredientService>();
+builder.Services.AddScoped<IRecipeUsageRepository, RecipeUsageRepository>();
+builder.Services.AddScoped<IRecipeUsageService, RecipeUsageService>();
 
 var app = builder.Build();
 
