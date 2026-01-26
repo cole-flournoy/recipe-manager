@@ -6,6 +6,57 @@ Accept: application/json
 
 ###
 
+# ==================== INGREDIENTS API ====================
+
+# Get All Ingredients
+GET {{server_HostAddress}}/api/ingredients
+Accept: application/json
+
+###
+
+# Get Ingredient by ID
+GET {{server_HostAddress}}/api/ingredients/1
+Accept: application/json
+
+###
+
+# Get Ingredient by Name
+GET {{server_HostAddress}}/api/ingredients/by-name/Eggs
+Accept: application/json
+
+###
+
+# Create Ingredient
+POST {{server_HostAddress}}/api/ingredients
+Content-Type: application/json
+
+{
+  "name": "Eggs",
+  "types": ["protein"],
+  "groceryStoreLimitations": null
+}
+
+###
+
+# Update Ingredient
+PUT {{server_HostAddress}}/api/ingredients/1
+Content-Type: application/json
+
+{
+  "name": "Specialty Truffle Oil",
+  "types": ["protein"],
+  "groceryStoreLimitations": ["Whole Foods"]
+}
+
+###
+
+# Delete Ingredient
+DELETE {{server_HostAddress}}/api/ingredients/1
+
+###
+
+# ==================== RECIPES API ====================
+
 # Get All Recipes
 GET {{server_HostAddress}}/api/recipes
 Accept: application/json
@@ -26,15 +77,60 @@ Content-Type: application/json
   "name": "Chocolate Chip Cookies",
   "description": "Classic homemade chocolate chip cookies that are crispy on the outside and chewy on the inside.",
   "ingredients": [
-    "2 1/4 cups all-purpose flour",
-    "1 tsp baking soda",
-    "1 tsp salt",
-    "1 cup butter, softened",
-    "3/4 cup granulated sugar",
-    "3/4 cup brown sugar",
-    "2 large eggs",
-    "2 tsp vanilla extract",
-    "2 cups chocolate chips"
+    {
+      "ingredientName": "All-purpose flour",
+      "types": ["grain"],
+      "groceryStoreLimitations": null,
+      "quantity": "2 1/4 cups"
+    },
+    {
+      "ingredientName": "Baking soda",
+      "types": ["grain"],
+      "groceryStoreLimitations": null,
+      "quantity": "1 tsp"
+    },
+    {
+      "ingredientName": "Salt",
+      "types": ["grain"],
+      "groceryStoreLimitations": null,
+      "quantity": "1 tsp"
+    },
+    {
+      "ingredientName": "Butter",
+      "types": ["protein"],
+      "groceryStoreLimitations": null,
+      "quantity": "1 cup, softened"
+    },
+    {
+      "ingredientName": "Granulated sugar",
+      "types": ["grain"],
+      "groceryStoreLimitations": null,
+      "quantity": "3/4 cup"
+    },
+    {
+      "ingredientName": "Brown sugar",
+      "types": ["grain"],
+      "groceryStoreLimitations": null,
+      "quantity": "3/4 cup"
+    },
+    {
+      "ingredientName": "Eggs",
+      "types": ["protein"],
+      "groceryStoreLimitations": null,
+      "quantity": "2 large"
+    },
+    {
+      "ingredientName": "Vanilla extract",
+      "types": ["grain"],
+      "groceryStoreLimitations": null,
+      "quantity": "2 tsp"
+    },
+    {
+      "ingredientName": "Chocolate chips",
+      "types": ["grain"],
+      "groceryStoreLimitations": null,
+      "quantity": "2 cups"
+    }
   ],
   "instructions": [
     "Preheat oven to 375°F (190°C)",
@@ -62,12 +158,36 @@ Content-Type: application/json
   "name": "Spaghetti Carbonara",
   "description": "Traditional Italian pasta dish with eggs, cheese, and pancetta.",
   "ingredients": [
-    "1 lb spaghetti",
-    "6 oz pancetta, diced",
-    "4 large eggs",
-    "1 cup Parmesan cheese, grated",
-    "Black pepper to taste",
-    "Salt for pasta water"
+    {
+      "ingredientName": "Spaghetti",
+      "types": ["grain"],
+      "groceryStoreLimitations": null,
+      "quantity": "1 lb"
+    },
+    {
+      "ingredientName": "Pancetta",
+      "types": ["protein"],
+      "groceryStoreLimitations": ["Whole Foods"],
+      "quantity": "6 oz, diced"
+    },
+    {
+      "ingredientName": "Eggs",
+      "types": ["protein"],
+      "groceryStoreLimitations": null,
+      "quantity": "4 large"
+    },
+    {
+      "ingredientName": "Parmesan cheese",
+      "types": ["protein"],
+      "groceryStoreLimitations": null,
+      "quantity": "1 cup, grated"
+    },
+    {
+      "ingredientName": "Black pepper",
+      "types": ["vegetable"],
+      "groceryStoreLimitations": null,
+      "quantity": "to taste"
+    }
   ],
   "instructions": [
     "Bring large pot of salted water to boil",
@@ -107,12 +227,30 @@ Content-Type: application/json
   "name": "Quick Spaghetti Carbonara",
   "description": "Fast and easy carbonara for busy weeknights.",
   "ingredients": [
-    "1 lb spaghetti",
-    "6 oz pancetta",
-    "4 eggs",
-    "1 cup Parmesan",
-    "Black pepper",
-    "Salt"
+    {
+      "ingredientName": "Spaghetti",
+      "types": ["grain"],
+      "groceryStoreLimitations": null,
+      "quantity": "1 lb"
+    },
+    {
+      "ingredientName": "Pancetta",
+      "types": ["protein"],
+      "groceryStoreLimitations": ["Whole Foods"],
+      "quantity": "6 oz"
+    },
+    {
+      "ingredientName": "Eggs",
+      "types": ["protein"],
+      "groceryStoreLimitations": null,
+      "quantity": "4"
+    },
+    {
+      "ingredientName": "Parmesan cheese",
+      "types": ["protein"],
+      "groceryStoreLimitations": null,
+      "quantity": "1 cup"
+    }
   ],
   "instructions": [
     "Boil pasta",
