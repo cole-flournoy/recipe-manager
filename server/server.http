@@ -1,3 +1,134 @@
 @server_HostAddress = http://localhost:5289
 
+# Health Check
+GET {{server_HostAddress}}/
+Accept: application/json
+
+###
+
+# Get All Recipes
+GET {{server_HostAddress}}/api/recipes
+Accept: application/json
+
+###
+
+# Get Recipe by ID
+GET {{server_HostAddress}}/api/recipes/1
+Accept: application/json
+
+###
+
+# Create New Recipe
+POST {{server_HostAddress}}/api/recipes
+Content-Type: application/json
+
+{
+  "name": "Chocolate Chip Cookies",
+  "description": "Classic homemade chocolate chip cookies that are crispy on the outside and chewy on the inside.",
+  "ingredients": [
+    "2 1/4 cups all-purpose flour",
+    "1 tsp baking soda",
+    "1 tsp salt",
+    "1 cup butter, softened",
+    "3/4 cup granulated sugar",
+    "3/4 cup brown sugar",
+    "2 large eggs",
+    "2 tsp vanilla extract",
+    "2 cups chocolate chips"
+  ],
+  "instructions": [
+    "Preheat oven to 375°F (190°C)",
+    "Mix flour, baking soda, and salt in a bowl",
+    "In another bowl, cream together butter and sugars until fluffy",
+    "Beat in eggs and vanilla",
+    "Gradually stir in flour mixture",
+    "Fold in chocolate chips",
+    "Drop rounded tablespoons onto ungreased cookie sheets",
+    "Bake 9-11 minutes or until golden brown",
+    "Cool on baking sheet for 2 minutes, then transfer to wire rack"
+  ],
+  "prepTimeMinutes": 15,
+  "cookTimeMinutes": 10,
+  "servings": 48
+}
+
+###
+
+# Create Another Recipe
+POST {{server_HostAddress}}/api/recipes
+Content-Type: application/json
+
+{
+  "name": "Spaghetti Carbonara",
+  "description": "Traditional Italian pasta dish with eggs, cheese, and pancetta.",
+  "ingredients": [
+    "1 lb spaghetti",
+    "6 oz pancetta, diced",
+    "4 large eggs",
+    "1 cup Parmesan cheese, grated",
+    "Black pepper to taste",
+    "Salt for pasta water"
+  ],
+  "instructions": [
+    "Bring large pot of salted water to boil",
+    "Cook spaghetti according to package directions",
+    "While pasta cooks, fry pancetta until crispy",
+    "In a bowl, whisk eggs and Parmesan together",
+    "Drain pasta, reserving 1 cup pasta water",
+    "Add hot pasta to pancetta in pan",
+    "Remove from heat and quickly stir in egg mixture",
+    "Add pasta water as needed to create creamy sauce",
+    "Season with black pepper and serve immediately"
+  ],
+  "prepTimeMinutes": 10,
+  "cookTimeMinutes": 15,
+  "servings": 4
+}
+
+###
+
+# Update Recipe (Partial Update)
+PUT {{server_HostAddress}}/api/recipes/1
+Content-Type: application/json
+
+{
+  "name": "Best Chocolate Chip Cookies Ever",
+  "description": "Updated: The absolute best chocolate chip cookies you'll ever make!",
+  "servings": 60
+}
+
+###
+
+# Update Recipe (Full Update)
+PUT {{server_HostAddress}}/api/recipes/2
+Content-Type: application/json
+
+{
+  "name": "Quick Spaghetti Carbonara",
+  "description": "Fast and easy carbonara for busy weeknights.",
+  "ingredients": [
+    "1 lb spaghetti",
+    "6 oz pancetta",
+    "4 eggs",
+    "1 cup Parmesan",
+    "Black pepper",
+    "Salt"
+  ],
+  "instructions": [
+    "Boil pasta",
+    "Cook pancetta",
+    "Mix eggs and cheese",
+    "Combine all ingredients",
+    "Serve hot"
+  ],
+  "prepTimeMinutes": 5,
+  "cookTimeMinutes": 15,
+  "servings": 4
+}
+
+###
+
+# Delete Recipe
+DELETE {{server_HostAddress}}/api/recipes/1
+
 ###
