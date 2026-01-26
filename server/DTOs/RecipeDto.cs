@@ -4,7 +4,7 @@ public record RecipeDto(
     int Id,
     string Name,
     string? Description,
-    List<string> Ingredients,
+    List<RecipeIngredientDto> Ingredients,
     List<string> Instructions,
     int PrepTimeMinutes,
     int CookTimeMinutes,
@@ -15,7 +15,7 @@ public record RecipeDto(
 public record CreateRecipeDto(
     string Name,
     string? Description,
-    List<string> Ingredients,
+    List<CreateRecipeIngredientDto> Ingredients,
     List<string> Instructions,
     int PrepTimeMinutes,
     int CookTimeMinutes,
@@ -25,7 +25,7 @@ public record CreateRecipeDto(
 public record UpdateRecipeDto(
     string? Name,
     string? Description,
-    List<string>? Ingredients,
+    List<UpdateRecipeIngredientDto>? Ingredients,
     List<string>? Instructions,
     int? PrepTimeMinutes,
     int? CookTimeMinutes,

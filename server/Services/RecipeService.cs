@@ -7,10 +7,12 @@ namespace server.Services;
 public class RecipeService : IRecipeService
 {
     private readonly IRecipeRepository _repository;
+    private readonly IIngredientService _ingredientService;
 
-    public RecipeService(IRecipeRepository repository)
+    public RecipeService(IRecipeRepository repository, IIngredientService ingredientService)
     {
         _repository = repository;
+        _ingredientService = ingredientService;
     }
 
     public async Task<IEnumerable<RecipeDto>> GetAllRecipesAsync()
@@ -27,11 +29,32 @@ public class RecipeService : IRecipeService
 
     public async Task<RecipeDto> CreateRecipeAsync(CreateRecipeDto createDto)
     {
+        // Get or create ingredients
+        var recipeIngredients = new List<RecipeIngredient>();
+        foreach (var ingredientDto in createDto.Ingredients)
+        {
+            var ingredient = await _ingredientService.GetOrCreateIngredientAsync(
+                ingredientDto.IngredientName,
+                ingredientDto.Types,
+                ingredientDto.GroceryStoreLimitations
+            );
+
+            if (ingredient != null)
+            {
+                recipeIngredients.Add(new RecipeIngredient
+                {
+                    IngredientId = ingredient.Id,
+                    Ingredient = ingredient,
+                    Quantity = ingredientDto.Quantity
+                });
+            }
+        }
+
         var recipe = new Recipe
         {
             Name = createDto.Name,
             Description = createDto.Description,
-            Ingredients = createDto.Ingredients,
+            RecipeIngredients = recipeIngredients,
             Instructions = createDto.Instructions,
             PrepTimeMinutes = createDto.PrepTimeMinutes,
             CookTimeMinutes = createDto.CookTimeMinutes,
@@ -48,11 +71,56 @@ public class RecipeService : IRecipeService
         if (existingRecipe == null)
             return null;
 
+        // Handle ingredient updates
+        List<RecipeIngredient>? recipeIngredients = null;
+        if (updateDto.Ingredients != null)
+        {
+            recipeIngredients = new List<RecipeIngredient>();
+            foreach (var ingredientDto in updateDto.Ingredients)
+            {
+                // If IngredientId is provided, use existing ingredient, otherwise create/find by name
+                Ingredient? ingredient;
+                if (ingredientDto.IngredientId.HasValue)
+                {
+                    var ingredientDtoResult = await _ingredientService.GetIngredientByIdAsync(ingredientDto.IngredientId.Value);
+                    ingredient = ingredientDtoResult != null ? new Ingredient 
+                    { 
+                        Id = ingredientDtoResult.Id, 
+                        Name = ingredientDtoResult.Name,
+                        Types = ingredientDtoResult.Types,
+                        GroceryStoreLimitations = ingredientDtoResult.GroceryStoreLimitations
+                    } : null;
+                }
+                else if (!string.IsNullOrEmpty(ingredientDto.IngredientName))
+                {
+                    ingredient = await _ingredientService.GetOrCreateIngredientAsync(
+                        ingredientDto.IngredientName,
+                        ingredientDto.Types ?? new List<string>(),
+                        ingredientDto.GroceryStoreLimitations
+                    );
+                }
+                else
+                {
+                    continue;
+                }
+
+                if (ingredient != null)
+                {
+                    recipeIngredients.Add(new RecipeIngredient
+                    {
+                        IngredientId = ingredient.Id,
+                        Ingredient = ingredient,
+                        Quantity = ingredientDto.Quantity ?? string.Empty
+                    });
+                }
+            }
+        }
+
         var recipe = new Recipe
         {
             Name = updateDto.Name ?? existingRecipe.Name,
             Description = updateDto.Description ?? existingRecipe.Description,
-            Ingredients = updateDto.Ingredients ?? existingRecipe.Ingredients,
+            RecipeIngredients = recipeIngredients ?? existingRecipe.RecipeIngredients,
             Instructions = updateDto.Instructions ?? existingRecipe.Instructions,
             PrepTimeMinutes = updateDto.PrepTimeMinutes ?? existingRecipe.PrepTimeMinutes,
             CookTimeMinutes = updateDto.CookTimeMinutes ?? existingRecipe.CookTimeMinutes,
@@ -74,7 +142,13 @@ public class RecipeService : IRecipeService
             recipe.Id,
             recipe.Name,
             recipe.Description,
-            recipe.Ingredients,
+            recipe.RecipeIngredients.Select(ri => new RecipeIngredientDto(
+                ri.IngredientId,
+                ri.Ingredient?.Name ?? string.Empty,
+                ri.Ingredient?.Types ?? new List<string>(),
+                ri.Ingredient?.GroceryStoreLimitations,
+                ri.Quantity
+            )).ToList(),
             recipe.Instructions,
             recipe.PrepTimeMinutes,
             recipe.CookTimeMinutes,

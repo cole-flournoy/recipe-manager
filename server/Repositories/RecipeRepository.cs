@@ -7,7 +7,7 @@ public class RecipeRepository : IRecipeRepository
 {
     // In-memory storage for now - replace with database later
     private static readonly List<Recipe> _recipes = new();
-    private static int _nextId = 1;
+    private static int _nextRecipeId = 1;
 
     public Task<IEnumerable<Recipe>> GetAllAsync()
     {
@@ -22,8 +22,15 @@ public class RecipeRepository : IRecipeRepository
 
     public Task<Recipe> CreateAsync(Recipe recipe)
     {
-        recipe.Id = _nextId++;
+        recipe.Id = _nextRecipeId++;
         recipe.CreatedAt = DateTime.UtcNow;
+        
+        // Set RecipeId for all RecipeIngredients
+        foreach (var recipeIngredient in recipe.RecipeIngredients)
+        {
+            recipeIngredient.RecipeId = recipe.Id;
+        }
+        
         _recipes.Add(recipe);
         return Task.FromResult(recipe);
     }
@@ -36,7 +43,14 @@ public class RecipeRepository : IRecipeRepository
 
         existingRecipe.Name = recipe.Name;
         existingRecipe.Description = recipe.Description;
-        existingRecipe.Ingredients = recipe.Ingredients;
+        
+        // Update RecipeIngredients
+        foreach (var recipeIngredient in recipe.RecipeIngredients)
+        {
+            recipeIngredient.RecipeId = id;
+        }
+        existingRecipe.RecipeIngredients = recipe.RecipeIngredients;
+        
         existingRecipe.Instructions = recipe.Instructions;
         existingRecipe.PrepTimeMinutes = recipe.PrepTimeMinutes;
         existingRecipe.CookTimeMinutes = recipe.CookTimeMinutes;
