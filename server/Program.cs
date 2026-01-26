@@ -1,9 +1,17 @@
 using Scalar.AspNetCore;
+using server.Interfaces;
+using server.Repositories;
+using server.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
+builder.Services.AddControllers();
 builder.Services.AddOpenApi();
+
+// Register dependencies
+builder.Services.AddScoped<IRecipeRepository, RecipeRepository>();
+builder.Services.AddScoped<IRecipeService, RecipeService>();
 
 var app = builder.Build();
 
@@ -17,6 +25,8 @@ else
 {
     app.UseHttpsRedirection();
 }
+
+app.MapControllers();
 
 app.MapGet("/", () => new { message = "Recipe Manager API", status = "running" });
 
